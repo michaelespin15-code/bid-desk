@@ -17,7 +17,8 @@ function mustSkip({ dueAt, meeting, bondOrInsurance }: Findings, profile: Compan
 }
 
 function needsAnswer({ dueAt, meeting, licenseOrExperience }: Findings) {
-  return !dueAt || meeting?.mandatory === "unclear" || licenseOrExperience !== null;
+  const undatedMeeting = meeting?.mandatory === "yes" && meeting.at === null;
+  return !dueAt || undatedMeeting || meeting?.mandatory === "unclear" || licenseOrExperience !== null;
 }
 
 // the field also covers insurance, which a company that cannot post a bond can still buy

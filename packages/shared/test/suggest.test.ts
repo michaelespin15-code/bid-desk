@@ -57,6 +57,11 @@ describe("suggest", () => {
     expect(suggest({ ...open, dueAt: null }, canBond, now)).toBe("ask_city");
   });
 
+  it("asks for the date of a mandatory meeting that has none", () => {
+    expect(suggest(meeting("yes", null), canBond, now)).toBe("ask_city");
+    expect(suggest(meeting("no", null), canBond, now)).toBe("bid");
+  });
+
   it("prefers skip over ask_city", () => {
     const both = { ...due("2026-08-01"), licenseOrExperience: { quote: "3 years" } };
     expect(suggest(both, canBond, now)).toBe("skip");

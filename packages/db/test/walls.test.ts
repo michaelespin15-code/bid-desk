@@ -131,6 +131,16 @@ describe("the database itself keeps companies apart", () => {
     expect((await appPool().query("select * from review")).rows).toEqual([]);
   });
 
+  it("survives Postgres closing an idle connection", async () => {
+    await withCompany(a.companyId, (tx) => tx.query("select 1"));
+    await admin.query(`select pg_terminate_backend(pid) from pg_stat_activity
+      where datname = current_database() and usename = 'bid_app' and state = 'idle'
+        and query = 'commit'`);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const { rows } = await withCompany(a.companyId, (tx) => tx.query("select id from company"));
+    expect(rows).toEqual([{ id: a.companyId }]);
+  });
+
   it("cannot read sessions, password hashes or other users' emails", async () => {
     for (const table of [`"user"`, "session", "account", "verification"]) {
       await expect(app.query(`select * from ${table}`), table).rejects.toThrow(/permission denied/);
