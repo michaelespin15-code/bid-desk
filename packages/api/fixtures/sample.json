@@ -1,0 +1,62 @@
+{
+  "notices": [
+    {
+      "id": "sample-001", "agency": "Parks and Recreation", "title": "Repainting of park fences, Brooklyn (made-up sample)",
+      "category": "Construction/Construction Services", "method": "Competitive Sealed Bids", "pin": "SAMPLE001",
+      "startDate": "2030-01-07", "officialDueAt": "2030-02-04T14:00",
+      "text": "Bids are due February 4, 2030 at 2:00 PM. A bid bond of 5 percent is required. A mandatory pre-bid site visit will be held January 15, 2030 at 10:00 AM. Questions must be received by January 22, 2030."
+    },
+    {
+      "id": "sample-002", "agency": "Citywide Administrative Services", "title": "Office furniture delivery (made-up sample)",
+      "category": "Goods", "method": "Competitive Sealed Bids", "pin": "SAMPLE002",
+      "startDate": "2030-01-06", "officialDueAt": "2030-01-30T11:00",
+      "text": "Sealed bids will be received until January 30, 2030 at 11:00 AM. No pre-bid conference is planned."
+    },
+    {
+      "id": "sample-003", "agency": "Health and Mental Hygiene", "title": "Pest control services (made-up sample)",
+      "category": "Services (other than human services)", "method": "Request for Proposals", "pin": "SAMPLE003",
+      "startDate": "2030-01-05", "officialDueAt": "2030-02-11T16:00",
+      "text": "Proposals are due February 11, 2030 at 4:00 PM. Proposers must have at least three years of pest control experience. An optional pre-proposal conference will be held January 17, 2030."
+    },
+    {
+      "id": "sample-004", "agency": "Transportation", "title": "Sidewalk repair, Queens (made-up sample)",
+      "category": "Construction/Construction Services", "method": "Competitive Sealed Bids", "pin": "SAMPLE004",
+      "startDate": "2030-01-04", "officialDueAt": "2030-02-20T11:00",
+      "text": "Bids are due February 20, 2030. A site visit will be held January 21, 2030. Performance and payment bonds are required."
+    },
+    {
+      "id": "sample-005", "agency": "Homeless Services", "title": "Window cleaning (made-up sample)",
+      "category": "Services (other than human services)", "method": "Small Purchase", "pin": "SAMPLE005",
+      "startDate": "2030-01-03", "officialDueAt": "2030-01-24T12:00",
+      "text": "Quotes are due January 24, 2030 at 12:00 PM. Liability insurance is required."
+    }
+  ],
+  "reviews": [
+    {
+      "noticeId": "sample-001",
+      "findings": {
+        "dueAt": { "at": "2030-02-04T14:00", "quote": "Bids are due February 4, 2030 at 2:00 PM." },
+        "meeting": { "mandatory": "yes", "at": "2030-01-15T10:00", "quote": "A mandatory pre-bid site visit will be held January 15, 2030 at 10:00 AM." },
+        "questionsDueAt": { "at": "2030-01-22", "quote": "Questions must be received by January 22, 2030." },
+        "bondOrInsurance": { "quote": "A bid bond of 5 percent is required." },
+        "licenseOrExperience": null
+      }
+    },
+    {
+      "noticeId": "sample-002",
+      "findings": {
+        "dueAt": { "at": "2030-01-30T11:00", "quote": "Sealed bids will be received until January 30, 2030 at 11:00 AM." },
+        "meeting": null, "questionsDueAt": null, "bondOrInsurance": null, "licenseOrExperience": null
+      }
+    },
+    {
+      "noticeId": "sample-003",
+      "findings": {
+        "dueAt": { "at": "2030-02-11T16:00", "quote": "Proposals are due February 11, 2030 at 4:00 PM." },
+        "meeting": { "mandatory": "no", "at": "2030-01-17", "quote": "An optional pre-proposal conference will be held January 17, 2030." },
+        "questionsDueAt": null, "bondOrInsurance": null,
+        "licenseOrExperience": { "quote": "Proposers must have at least three years of pest control experience." }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"@bid-desk/api","private":true,"type":"module","exports":{".":"./src/app.ts"},"dependencies":{"@bid-desk/db":"*","@bid-desk/shared":"*","better-auth":"^1.7.31","fastify":"^5.12.10","pg":"^8.23.1"}}
