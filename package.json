@@ -16,6 +16,7 @@
     "notices:load": "tsx packages/db/src/load-notices-cli.ts",
     "worker": "tsx packages/agent/src/worker-cli.ts",
     "seed": "tsx packages/api/src/seed-cli.ts",
+    "score": "tsx eval/score/cli.ts",
     "start": "tsx packages/api/src/main.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",

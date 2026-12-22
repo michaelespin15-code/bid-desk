@@ -52,7 +52,7 @@ describe("OpenAI request", () => {
 
   it("asks gpt-4o-mini at temperature 0 for the findings shape, with no more tools when it must answer", () => {
     const body = requestBody(request);
-    expect(body).toMatchObject({ model: "gpt-4o-mini", temperature: 0, max_completion_tokens: 2000, tool_choice: "none" });
+    expect(body).toMatchObject({ model: "gpt-4o-mini", temperature: 0, max_completion_tokens: 2000, tool_choice: "none", parallel_tool_calls: false });
     expect(body.response_format).toMatchObject({ json_schema: { strict: true } });
     expect(body.messages.map((m) => m.role)).toEqual(["system", "user", "assistant", "tool"]);
   });

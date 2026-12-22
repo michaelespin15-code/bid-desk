@@ -1,0 +1,21 @@
+{
+  "note": "From key/hard.md, 'Other answers a scorer should accept'. A quote is also right when it contains, or is inside, one of these fragments.",
+  "meetingDate": {
+    "20260902028": ["2026-09-22T09:00"],
+    "20261013013": ["2026-10-28T11:00"],
+    "20261125008": ["2026-12-10T10:00"],
+    "20260625055": ["2026-07-15T12:00"],
+    "20260924021": ["2026-10-16T10:00"],
+    "20260603051": ["2026-06-24T10:00"],
+    "20260722006": ["2026-08-06T10:00", "2026-08-06T16:00"],
+    "20260902014": ["2026-09-24T10:00"]
+  },
+  "licenseQuote": {
+    "20261020018": ["must pre-qualify"],
+    "20260629032": ["must pre-qualify"],
+    "20260618047": ["must pre-qualify"],
+    "20261013013": ["Required Trade Licenses where applicable."],
+    "20260922034": ["open to businesses certified as NYC Minority- or Women-Owned Business Enterprises"],
+    "20260615066": ["the Proposers New York State Proof of Registered Entity"]
+  }
+}

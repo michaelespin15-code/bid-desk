@@ -55,6 +55,8 @@ export function requestBody(request: ModelRequest): Body {
         function: { ...tool, strict: true, parameters: tool.parameters as Record<string, unknown> },
       })),
       tool_choice: request.mustAnswer ? "none" as const : "auto" as const,
+      // several calls in one reply can escape the strict schema on this model
+      parallel_tool_calls: false,
     } : {}),
   };
 }
