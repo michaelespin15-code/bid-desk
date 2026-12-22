@@ -21,6 +21,24 @@ export async function saveNotice(notice: Notice): Promise<void> {
       notice.startDate, notice.officialDueAt, notice.text]);
 }
 
+// what the agent may read: everything but the official due date, which scoring checks it against
+export type AgentNotice = Omit<Notice, "officialDueAt">;
+
+const FOR_AGENT = `select id, agency, title, category, method, pin, start_date::text as "startDate", text
+  from notice`;
+
+export async function noticeForAgent(id: string): Promise<AgentNotice | null> {
+  const { rows } = await appPool().query(`${FOR_AGENT} where id = $1`, [id]);
+  return rows[0] ?? null;
+}
+
+export async function relatedNotices(pin: string, exceptId: string): Promise<AgentNotice[]> {
+  const { rows } = await appPool().query(
+    `${FOR_AGENT} where pin = $1 and id <> $2 order by start_date desc nulls last, id limit 10`,
+    [pin, exceptId]);
+  return rows;
+}
+
 export async function listInbox(companyId: string, status: InboxStatus | undefined, page: number) {
   return withCompany(companyId, async (tx) => {
     const { rows } = await tx.query(

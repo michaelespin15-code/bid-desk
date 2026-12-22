@@ -1,1 +1,1 @@
-{"name":"@bid-desk/db","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@bid-desk/shared":"*","pg":"^8.23.1","pg-boss":"^12.43.0"}}
+{"name":"@bid-desk/db","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@bid-desk/shared":"*","pg":"^8.23.1","pg-boss":"^12.43.0","@langchain/langgraph-checkpoint-postgres":"^1.2.0"}}

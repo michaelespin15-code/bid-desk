@@ -5,20 +5,20 @@ try { process.loadEnvFile(new URL("../.env", import.meta.url)); } catch { /* CI 
 
 // each test file gets its own empty database, so the development data is never touched
 export async function freshDatabase(name: string) {
-  const urls = ["DATABASE_ADMIN_URL", "DATABASE_URL", "DATABASE_AUTH_URL"].map((key) => {
+  const urls = ["DATABASE_ADMIN_URL", "DATABASE_URL", "DATABASE_AUTH_URL", "DATABASE_AGENT_URL"].map((key) => {
     const url = new URL(requiredEnv(key));
     url.pathname = `/${name}`;
     return url.toString();
   });
-  const [adminUrl, appUrl, authUrl] = urls as [string, string, string];
+  const [adminUrl, appUrl, authUrl, agentUrl] = urls as [string, string, string, string];
   const server = new pg.Client({ connectionString: requiredEnv("DATABASE_ADMIN_URL") });
   await server.connect();
   await server.query(`drop database if exists ${name} with (force)`);
   await server.query(`create database ${name}`);
   await server.end();
-  await migrate({ adminUrl, appUrl, authUrl });
+  await migrate({ adminUrl, appUrl, authUrl, agentUrl });
   process.env.DATABASE_URL = appUrl;
-  return { adminUrl, appUrl, authUrl };
+  return { adminUrl, appUrl, authUrl, agentUrl };
 }
 
 export async function connect(url: string) {

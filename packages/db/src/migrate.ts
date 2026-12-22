@@ -1,11 +1,12 @@
 import { readdir, readFile } from "node:fs/promises";
+import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import pg from "pg";
 import { PgBoss } from "pg-boss";
-import { RUN_QUEUE } from "./queue.ts";
+import { RESUME_QUEUE, RUN_QUEUE } from "./queue.ts";
 
 const folder = new URL("../migrations/", import.meta.url);
 
-export interface MigrateUrls { adminUrl: string; appUrl: string; authUrl: string }
+export interface MigrateUrls { adminUrl: string; appUrl: string; authUrl: string; agentUrl: string }
 
 export async function migrate(urls: MigrateUrls): Promise<string[]> {
   const admin = new pg.Client({ connectionString: urls.adminUrl });
@@ -13,8 +14,10 @@ export async function migrate(urls: MigrateUrls): Promise<string[]> {
   try {
     await ensureLogin(admin, urls.appUrl);
     await ensureLogin(admin, urls.authUrl);
+    await ensureLogin(admin, urls.agentUrl);
     const applied = await applyFiles(admin);
     await installQueue(admin, urls);
+    await installCheckpoints(admin, urls);
     return applied;
   } finally {
     await admin.end();
@@ -58,11 +61,30 @@ async function applyFile(admin: pg.Client, name: string) {
 async function installQueue(admin: pg.Client, urls: MigrateUrls) {
   const boss = new PgBoss({ connectionString: urls.adminUrl, supervise: false, schedule: false, max: 2 });
   await boss.start();
-  await boss.createQueue(RUN_QUEUE, { retryLimit: 2, expireInSeconds: 600 });
+  // a worker that dies stops sending heartbeats, and its job is retried after 30 seconds
+  await ensureQueue(boss, RUN_QUEUE, { retryLimit: 2, expireInSeconds: 600, heartbeatSeconds: 30 });
+  await ensureQueue(boss, RESUME_QUEUE, { retryLimit: 8, retryDelay: 2, retryBackoff: true, heartbeatSeconds: 30 });
   await boss.stop();
   const role = admin.escapeIdentifier(new URL(urls.appUrl).username);
   await admin.query(`grant usage on schema pgboss to ${role}`);
   await admin.query(`grant select, insert, update, delete on all tables in schema pgboss to ${role}`);
   await admin.query(`grant usage, select on all sequences in schema pgboss to ${role}`);
   await admin.query(`grant execute on all functions in schema pgboss to ${role}`);
+}
+
+async function ensureQueue(boss: PgBoss, name: string, options: Omit<NonNullable<Parameters<PgBoss["createQueue"]>[1]>, "name">) {
+  await boss.createQueue(name, options);
+  await boss.updateQueue(name, options);
+}
+
+// the admin makes LangGraph's tables; the worker's login may only use them
+async function installCheckpoints(admin: pg.Client, urls: MigrateUrls) {
+  const saver = PostgresSaver.fromConnString(urls.adminUrl, { schema: "agent" });
+  try {
+    await saver.setup();
+  } finally {
+    await saver.end();
+  }
+  const role = admin.escapeIdentifier(new URL(urls.agentUrl).username);
+  await admin.query(`grant select, insert, update, delete on all tables in schema agent to ${role}`);
 }
