@@ -1,0 +1,1 @@
+{"name":"@bid-desk/agent","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@bid-desk/db":"*","@bid-desk/shared":"*","@langchain/core":"^1.5.7","@langchain/langgraph":"^1.8.2","@langchain/langgraph-checkpoint-postgres":"^1.2.0","openai":"^7.81.0"}}
