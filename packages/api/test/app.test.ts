@@ -59,6 +59,15 @@ async function invited(owner: Who, name: string) {
   return { ...who, inviteId: id as string };
 }
 
+// resolves once that many connections to this database are stuck behind a lock
+async function waitingOnLock(count: number) {
+  const watcher = await connect(adminUrl);
+  const stuck = `select count(*)::int as n from pg_stat_activity
+    where datname = current_database() and wait_event_type = 'Lock'`;
+  while ((await watcher.query(stuck)).rows[0].n < count) await new Promise((r) => setTimeout(r, 50));
+  await watcher.end();
+}
+
 function addReview(companyId: string, index = 0) {
   const { noticeId, findings } = fixtures.reviews[index]!;
   return createReview(companyId, { noticeId, runId: null, findings: findings as never, suggestion: "bid" });
@@ -186,7 +195,7 @@ describe("decisions", () => {
     await admin.query("select 1 from review where id = $1 for update", [id]);
     const approve = { action: "approve", version: 1 };
     const both = Promise.all([owner, reviewer].map((who) => call("POST", `/api/reviews/${id}/decision`, who, approve)));
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await waitingOnLock(2);
     await admin.query("commit");
     await admin.end();
     const replies = await both;
