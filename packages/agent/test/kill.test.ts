@@ -54,7 +54,7 @@ it("resumes from the checkpoint when the worker is killed between two model call
 
   startProcess({});
   await eventually(async () => (await getRun(companyId, runId))!.status, (s) => s === "waiting", 90);
-  expect(made()).toEqual(["first", "second", "second"]);
+  expect(made()).toEqual(["first of 1", "second of 3", "second of 3"]);
   expect(await getRun(companyId, runId)).toMatchObject({ inputTokens: 2000, toolCalls: [{ name: "findRelated" }] });
   // the call that was cut off stays counted at its worst case
   expect(openLedger(ledger).totalUsd()).toBeGreaterThan(0.0012);

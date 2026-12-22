@@ -7,7 +7,8 @@ const { CALLS_FILE, HANG_ON_SECOND, LEDGER, DATABASE_AGENT_URL } = process.env;
 
 const { model } = fakeModel((request) => {
   const second = toolReplies(request) > 0;
-  appendFileSync(CALLS_FILE!, second ? "second\n" : "first\n");
+  // how many messages it was sent shows whether it carried on or started over
+  appendFileSync(CALLS_FILE!, `${second ? "second" : "first"} of ${request.messages.length}\n`);
   if (!second) return askTools(["findRelated", { pin: "none" }]);
   return HANG_ON_SECOND ? new Promise<never>(() => {}) : answer();
 });
