@@ -27,6 +27,12 @@ export const ANSWER_SCHEMA = {
   },
 };
 
+// Postgres can store neither a NUL nor half of a surrogate pair, and models sometimes write them
+export function storable<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value, (_key, part) =>
+    typeof part === "string" ? part.replaceAll("\0", "\uFFFD").toWellFormed() : part)) as T;
+}
+
 export function parseAnswer(answer: string | null): Record<string, unknown> {
   let parsed: unknown;
   try {
@@ -37,7 +43,7 @@ export function parseAnswer(answer: string | null): Record<string, unknown> {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     throw new BadReply("the reply is not an object");
   }
-  return parsed as Record<string, unknown>;
+  return storable(parsed as Record<string, unknown>);
 }
 
 // "2026-02-30" looks right and is not a day

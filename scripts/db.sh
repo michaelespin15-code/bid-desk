@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 name=bid-desk-pg
 if [ "${1:-}" = down ]; then
-  docker stop "$name" >/dev/null && docker rm "$name" >/dev/null
+  docker stop "$name" >/dev/null && docker rm -v "$name" >/dev/null
   echo "stopped $name"
   exit 0
 fi

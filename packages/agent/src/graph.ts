@@ -1,7 +1,7 @@
 import { createRunReview, getCompany, noticeForAgent, recordDropped, recordUsage } from "@bid-desk/db";
 import { suggest, type Findings } from "@bid-desk/shared";
 import { Annotation, END, interrupt, START, StateGraph, type BaseCheckpointSaver } from "@langchain/langgraph";
-import { ANSWER_SCHEMA, check, parseAnswer, BadReply } from "./check.ts";
+import { ANSWER_SCHEMA, BadReply, check, parseAnswer, storable } from "./check.ts";
 import type { Message, Model, ToolCall } from "./model.ts";
 import { dataBlock, noticeMessage, SYSTEM_PROMPT } from "./prompt.ts";
 import { paidCall, type Ledger } from "./spend.ts";
@@ -51,7 +51,7 @@ function readNode({ model, ledger }: AgentParts) {
     // an empty reply becomes "", which check refuses
     if (!reply.toolCalls.length) return { answer: reply.answer ?? "" };
     if (mustAnswer) throw new BadReply("the model kept asking for tools past the limit");
-    return { messages: [{ role: "assistant" as const, toolCalls: reply.toolCalls }] };
+    return { messages: [{ role: "assistant" as const, toolCalls: storable(reply.toolCalls) }] };
   };
 }
 

@@ -145,6 +145,18 @@ describe("a queued notice", () => {
     expect(fake.requests).toHaveLength(3);
   });
 
+  it("survives characters Postgres cannot store, in a quote and in a tool call", async () => {
+    const broken = "caf\u0000e and half a pair \ud83d";
+    script = (request) => toolReplies(request)
+      ? answer({ dueAt: DUE, bondOrInsurance: { quote: broken } })
+      : askTools(["findRelated", { pin: broken }]);
+    const { runId } = await begin();
+    const run = await settled(runId);
+    expect(run).toMatchObject({ status: "waiting", error: null });
+    expect(run.dropped).toMatchObject([{ field: "bondOrInsurance", reason: "quote not in notice" }]);
+    expect((await reviewOf(runId)).findings.dueAt).toEqual(DUE);
+  });
+
   it("is not retried when the reply cannot be read", async () => {
     script = () => ({ ...answer(), answer: "I cannot help with that." });
     const { runId } = await begin();
