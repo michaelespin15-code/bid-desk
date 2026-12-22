@@ -1,0 +1,454 @@
+{
+ "20260319023": {
+  "dueAt": {
+   "at": "2026-08-12T15:00",
+   "quote": "completed bids must be received by 3:00 P.M. EST on August 12, 2026"
+  },
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260529004": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-06-10T10:00",
+   "quote": "A non-mandatory virtual Pre-Bid Conference will be held on Wednesday, June 10, 2026, at 10:00 AM"
+  },
+  "questionsDueAt": {
+   "at": "2026-06-18",
+   "quote": "Vendors Questions are due by no later than 6/18/2026"
+  },
+  "bondOrInsurance": {
+   "quote": "Bid Security is required at the time of bid submission in the amount of 100% of the contract minimum as stated in the contract documents."
+  },
+  "licenseOrExperience": {
+   "quote": "New York State Labor Law 220-i Public Works Registration Certificate: Required for all Bidders, Contractors and Subcontractors at the time of bid submission"
+  }
+ },
+ "20260603051": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "yes",
+   "at": "2026-06-23T10:00",
+   "quote": "Only bidders who attend the mandatory pre-bid meeting will be allowed to bid. The mandatory pre-bid meetings are scheduled for:\nTuesday, June 23, 2026 at 10:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-06-19",
+   "quote": "Technical questions must be submitted in writing by email no later than Friday, June 19, 2026 by COB"
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "Required Trade Licenses where applicable."
+  }
+ },
+ "20260615066": {
+  "dueAt": {
+   "at": "2026-07-28T14:00",
+   "quote": "via iSupplier in final form no later than 2 p.m. on July 28, 2026"
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-06-30T11:00",
+   "quote": "A non-mandatory Proposers conference ( Proposers Conference ) will be hosted online via Microsoft Teams on June 30, 2026, at 11:00 a.m."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "the Proposers New York State Proof of Registered Entity"
+  }
+ },
+ "20260617049": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260618047": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": {
+   "at": "2026-07-01T14:00",
+   "quote": "RFQ Question Submission Deadline: Wednesday, 07/01/2026 at 2:00PM"
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "the Bidder and each subcontractor identified by the Bidder in its Bid, must be registered with the New York State Department of Labor"
+  }
+ },
+ "20260623056": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-07-10T13:00",
+   "quote": "A non-mandatory virtual pre-bid conference will be held on 07/10/2026 at 1:00 P.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-07-16T14:00",
+   "quote": "RFQ Question Deadline - July 16, 2026 - 2:00 P.M."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260625052": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "unclear",
+   "at": "2025-01-14T11:00",
+   "quote": "There will be a Pre-Bid Conference on January 14, 2025, at 11:00 A.M."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260625055": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "yes",
+   "at": "2026-07-14T12:00",
+   "quote": "Only bidders who attend the mandatory pre-bid meeting will be allowed to bid. The mandatory pre-bid meetings are scheduled for:\nTuesday, July 14, 2026 at 12:00 P.M."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "Required Trade Licenses where applicable."
+  }
+ },
+ "20260629032": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": {
+   "at": "2026-07-10T14:00",
+   "quote": "RFQ Question Submission Deadline: Friday, 07/10/2026 at 2:00PM"
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "the Bidder and each subcontractor identified by the Bidder in its Bid, must be registered with the New York State Department of Labor"
+  }
+ },
+ "20260708024": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-07-28T13:00",
+   "quote": "Mandatory: noDate/Time - 2026-07-28 13:00:00"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260721001": {
+  "dueAt": {
+   "at": "2026-10-13T14:00",
+   "quote": "Proposal Submission Deadline: 10/13/2026 at 2:00 P.M."
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-09-23T10:00",
+   "quote": "A non-mandatory Proposers conference ( Proposers Conference ) will be hosted online via Microsoft Teams on September 23, 2026, at 10:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-09-25T14:00",
+   "quote": "RFP Question Deadline: 09/25/2026 at 2:00 P.M."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260722022": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260728022": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-08-11T11:30",
+   "quote": "Mandatory: noDate/Time - 2026-08-11 11:30:00"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260729006": {
+  "dueAt": {
+   "at": "2026-09-04T17:00",
+   "quote": "Submit your response to this RFI on or prior to the due date, 9/4/26 by 5:00 PM."
+  },
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260810037": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-08-31T14:00",
+   "quote": "Mandatory: noDate/Time - 2026-08-31 14:00:00"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260821027": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260824035": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260824036": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260824041": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "unclear",
+   "at": null,
+   "quote": "Bid opening and Pre-Bid Conferences will be held virtually via Microsoft TEAMS"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260825021": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260825028": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260825032": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260901018": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260901025": {
+  "dueAt": {
+   "at": "2026-10-22",
+   "quote": "Bid Extension to 10/22/2026"
+  },
+  "meeting": {
+   "mandatory": "unclear",
+   "at": "2026-09-24T11:00",
+   "quote": "Site Visit: September 24, 2026, 11:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-10-01T14:00",
+   "quote": "RFQ Question Deadline Date: October 01, 2026, 2:00 P.M."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260902014": {
+  "dueAt": {
+   "at": "2026-11-09T16:00",
+   "quote": "RESPONSES ARE DUE NO LATER THAN 04:00 P.M. ON Monday, November 9, 2026."
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-09-21T11:00",
+   "quote": "Two optional informational sessions will be held on Monday, September 21, 2026 at 11:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-10-02T17:00",
+   "quote": "Respondents may submit questions and/or request clarifications from NYCEDC no later than 5:00 P.M. on Friday, October 2, 2026."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260922025": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20260924021": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "yes",
+   "at": "2026-10-15T10:00",
+   "quote": "Only bidders who attend the mandatory pre-bid meeting will be allowed to bid. The mandatory pre-bid meetings are scheduled for:\nThursday, October 15 at 10AM."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "Required Trade Licenses where applicable."
+  }
+ },
+ "20261002023": {
+  "dueAt": {
+   "at": "2026-11-10T14:00",
+   "quote": "Proposals must be successfully submitted into iSupplier in final form no later than 2:00 P.M. on November 10, 2026"
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-10-21T10:00",
+   "quote": "A non-mandatory Proposers conference ( Proposers Conference ) will be hosted online via Microsoft Teams on October 21, 2026 at 10:00 a.m."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "Proposers must have all required accreditations and certifications necessary to prepare and teach the Sessions"
+  }
+ },
+ "20261005024": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261007001": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "only to those organizations that have an account and an Approved HHS Accelerator PQL qualification status in PASSPort"
+  }
+ },
+ "20261023014": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-11-18T11:00",
+   "quote": "A non-mandatory, but strongly recommended, MS Teams Pre-bid Conference will be held on November 18th 2026 at 11:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-11-30",
+   "quote": "RFQ Question Submission Deadline: November 30, 2026."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "The Bidder and each subcontractor must be registered with the New York State Department of Labor."
+  }
+ },
+ "20261027010": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261030022": {
+  "dueAt": {
+   "at": "2026-12-11T14:00",
+   "quote": "All proposals submitted in response to this RFEI must be submitted no later than Friday, December 11, 2026 at 2:00 p.m."
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-11-13T12:00",
+   "quote": "There will be a recommended remote informational meeting on Friday, November 13, 2026 at 12:00 p.m."
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261106026": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-11-23T10:00",
+   "quote": "Mandatory: no Date/Time - 2026-11-23 10:00:00"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261112004": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261125008": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "yes",
+   "at": "2026-12-09T10:00",
+   "quote": "Only bidders who attend the mandatory pre-bid meeting will be allowed to bid. The mandatory pre-bid meetings are scheduled for:\no Wednesday, December 09, 2026, at 10:00 A.M."
+  },
+  "questionsDueAt": {
+   "at": "2026-12-18",
+   "quote": "Technical questions must be submitted in writing by email no later than Friday, December 18, 2026 by COB"
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": {
+   "quote": "Required Trade Licenses where applicable."
+  }
+ },
+ "20261130020": {
+  "dueAt": null,
+  "meeting": {
+   "mandatory": "no",
+   "at": "2026-12-15T10:00",
+   "quote": "Mandatory: noDate/Time - 2026-12-15 10:00:00"
+  },
+  "questionsDueAt": null,
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ },
+ "20261208017": {
+  "dueAt": null,
+  "meeting": null,
+  "questionsDueAt": null,
+  "bondOrInsurance": {
+   "quote": "Delivery of original bid security may be required as instructed in PASSPort."
+  },
+  "licenseOrExperience": {
+   "quote": "Qualified bidders must have three years' experience performing this type of work."
+  }
+ },
+ "20261215017": {
+  "dueAt": {
+   "at": "2027-01-28T14:00",
+   "quote": "Proposal Submission Deadline: 1/28/2027 at 2:00 P.M."
+  },
+  "meeting": {
+   "mandatory": "no",
+   "at": "2027-01-05T10:00",
+   "quote": "A non-mandatory Proposers conference ( Proposers Conference ) will be hosted online via Microsoft Teams on January 5, 2027, at 10:00 AM."
+  },
+  "questionsDueAt": {
+   "at": "2027-01-08T14:00",
+   "quote": "RFP Question Deadline: 1/8/2027 at 2:00 P.M."
+  },
+  "bondOrInsurance": null,
+  "licenseOrExperience": null
+ }
+}
