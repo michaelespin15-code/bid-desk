@@ -20,6 +20,8 @@ const findings = object({
 
 export const byId = { params: object({ id }) };
 
+export const byNotice = { params: object({ id: { type: "string", pattern: "^[A-Za-z0-9-]{1,40}$" } }) };
+
 export const inbox = {
   querystring: object({
     status: { type: "string", enum: ["pending", "approved", "corrected", "none"] },

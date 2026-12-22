@@ -1,8 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import {
-  decide, getCompany, getHistory, getReview, listInbox, type Decision, type InboxStatus,
+  decide, getCompany, getHistory, getReview, listInbox, RESUME_QUEUE, runOfReview,
+  type Decision, type InboxStatus,
 } from "@bid-desk/db";
 import { suggest, unquotedFields } from "@bid-desk/shared";
+import type { JobQueue } from "./run-routes.ts";
 import * as schemas from "./schemas.ts";
 import { Refusal, type Guards, type Member } from "./session.ts";
 
@@ -25,7 +27,13 @@ async function checkedDecision(member: Member, reviewId: string, body: DecisionB
   return { ...body, ...who, suggestion };
 }
 
-export function reviewRoutes(app: FastifyInstance, guard: Guards) {
+// the decision is already saved, so a failure here is logged and never reaches the person
+async function resumeRun(jobs: JobQueue, companyId: string, reviewId: string) {
+  const runId = await runOfReview(companyId, reviewId);
+  if (runId) await jobs.send(RESUME_QUEUE, { companyId, runId, reviewId });
+}
+
+export function reviewRoutes(app: FastifyInstance, guard: Guards, jobs: JobQueue) {
   app.get<{ Querystring: { status?: InboxStatus; page?: string } }>("/api/notices",
     { schema: schemas.inbox, preHandler: guard.member }, async (request) =>
       listInbox(request.member.companyId, request.query.status, Number(request.query.page ?? 1)));
@@ -46,6 +54,10 @@ export function reviewRoutes(app: FastifyInstance, guard: Guards) {
       if (result.outcome === "conflict") {
         const { decidedBy, version } = result;
         throw new Refusal(409, "already_decided", { decidedBy, version });
+      }
+      // only the first decision finds the graph waiting
+      if (decision.version === 1) {
+        await resumeRun(jobs, request.member.companyId, id).catch((error) => request.log.error(error));
       }
       return result.review;
     });

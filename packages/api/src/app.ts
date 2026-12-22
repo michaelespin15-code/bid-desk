@@ -1,13 +1,17 @@
+import { createRunQueue } from "@bid-desk/db";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import { createAuth, type AuthSettings } from "./auth.ts";
 import { authRoutes } from "./auth-routes.ts";
 import { companyRoutes } from "./company-routes.ts";
 import { reviewRoutes } from "./review-routes.ts";
+import { runRoutes, type JobQueue } from "./run-routes.ts";
 import { guards, Refusal } from "./session.ts";
 
 const READS = new Set(["GET", "HEAD", "OPTIONS"]);
 
-export async function buildApp(settings: AuthSettings, logger = false): Promise<FastifyInstance> {
+export async function buildApp(
+  settings: AuthSettings, logger = false, queue?: JobQueue,
+): Promise<FastifyInstance> {
   const app = Fastify({
     logger,
     bodyLimit: 64 * 1024,
@@ -25,9 +29,19 @@ export async function buildApp(settings: AuthSettings, logger = false): Promise<
   app.setNotFoundHandler((_request, reply) => reply.status(404).send({ error: "not_found" }));
   authRoutes(app, auth, settings.origin);
   const guard = guards(auth);
+  const jobs = queue ?? await ownQueue(app);
   companyRoutes(app, guard, settings.origin);
-  reviewRoutes(app, guard);
+  reviewRoutes(app, guard, jobs);
+  runRoutes(app, guard, jobs);
   return app;
+}
+
+// the API only adds jobs; the worker looks after the queue
+async function ownQueue(app: FastifyInstance): Promise<JobQueue> {
+  const boss = createRunQueue(undefined, { supervise: false });
+  await boss.start();
+  app.addHook("onClose", async () => { await boss.stop(); });
+  return boss;
 }
 
 const replyToError: Parameters<FastifyInstance["setErrorHandler"]>[0] = (error, request, reply) => {
