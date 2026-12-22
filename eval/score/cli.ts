@@ -48,24 +48,26 @@ if (values.estimate) {
   await score();
 }
 
+// everything that can be missing is looked for before the first system runs: a held run cannot be started again
 async function score() {
-  if (systems.some((s) => s !== "keywords") && !process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not set");
-  const paid = () => ({
-    model: openAiModel(new OpenAI({ maxRetries: 0 })),
-    ledger: openLedger(process.env.BID_DESK_LEDGER),
-  });
-  if (systems.includes("keywords")) await runSystem(dir, "keywords", keywordsRunner, ids, 1, inputs);
-  if (systems.includes("one-prompt")) {
-    const { model, ledger } = paid();
-    await runSystem(dir, "one-prompt", onePromptRunner(model, ledger), ids, runs, inputs);
-  }
-  if (systems.includes("agent")) {
-    const { model, ledger } = paid();
-    try { process.loadEnvFile(join(repo, ".env")); } catch { /* CI sets them */ }
-    const database = await scoringDatabase("bid_desk_score", inputs.notices.values(), runs);
-    const runner: Runner = agentRunner(model, ledger, database.companies);
-    await runSystem(dir, "agent", runner, ids, runs, inputs).finally(database.close);
+  const paid = systems.filter((s) => s !== "keywords");
+  if (paid.length && !process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not set");
+  const ledger = paid.length ? openLedger(process.env.BID_DESK_LEDGER) : null;
+  const model = paid.length ? openAiModel(new OpenAI({ maxRetries: 0 })) : null;
+  const database = systems.includes("agent")
+    ? await scoringDatabase("bid_desk_score", inputs.notices.values(), runs) : null;
+  const runners: Record<SystemName, () => Runner> = {
+    keywords: () => keywordsRunner,
+    "one-prompt": () => onePromptRunner(model!, ledger!),
+    agent: () => agentRunner(model!, ledger!, database!.companies),
+  };
+  try {
+    for (const system of systems) {
+      await runSystem(dir, system, runners[system](), ids, system === "keywords" ? 1 : runs, inputs);
+    }
+  } finally {
+    await database?.close();
   }
   console.log(writeSummary(dir, set, systems, inputs));
-  if (process.env.BID_DESK_LEDGER) console.log(`ledger total: $${openLedger(process.env.BID_DESK_LEDGER).totalUsd().toFixed(4)}`);
+  if (ledger) console.log(`ledger total: $${ledger.totalUsd().toFixed(4)}`);
 }

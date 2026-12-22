@@ -73,9 +73,11 @@ describe("a scoring run with a made-up model", () => {
       if (++calls === 1) throw Object.assign(new Error("slow down"), { status: 429 });
       return { toolCalls: [], answer: "not json", usage: { inputTokens: 10, outputTokens: 10 } };
     });
-    const runner = onePromptRunner(fake.model, openLedger(newLedgerPath()));
-    const saved = await runner(inputs.notices.get(ids[0]!)!, 1);
+    const ledger = openLedger(newLedgerPath());
+    const saved = await onePromptRunner(fake.model, ledger)(inputs.notices.get(ids[0]!)!, 1);
     expect(calls).toBe(2);
+    // the refused attempt stays counted at its worst case, on top of what the answered one cost
+    expect(ledger.totalUsd()).toBeGreaterThan(2000 * 600 / 1e9);
     expect(saved).toMatchObject({ findings: null, error: "the reply is not JSON" });
   }, 20000);
 

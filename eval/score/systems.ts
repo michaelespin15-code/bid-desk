@@ -22,11 +22,12 @@ export type Runner = (notice: KeyNotice, run: number) => Promise<Saved>;
 const ATTEMPTS = 4;
 const busy = (error: unknown) => {
   const status = (error as { status?: number }).status;
-  return status === 429 || (status ?? 0) >= 500;
+  return status === 429 || (status ?? 0) >= 500 || /^APIConnection/.test((error as Error).constructor.name);
 };
 
-// keeps every reply and its cost; a busy service is asked again, and every attempt is reserved in the ledger
-export function recording(model: Model, pause = 5000) {
+// keeps every reply and its cost. A busy service or a lost connection is asked again. paidCall reserved the first
+// attempt; each further one reserves its own worst case, which stays counted
+export function recording(model: Model, ledger: Ledger, pause = 5000) {
   const replies: ModelReply[] = [];
   const recorded: Model = {
     ...model,
@@ -39,6 +40,7 @@ export function recording(model: Model, pause = 5000) {
         } catch (error) {
           if (attempt === ATTEMPTS || !busy(error)) throw error;
           await new Promise((done) => setTimeout(done, pause * attempt));
+          ledger.reserve(model.maxInputTokens(request) * model.price.input + model.maxOutputTokens * model.price.output);
         }
       }
     },
@@ -74,7 +76,7 @@ export const keywordsRunner: Runner = (notice, run) =>
 
 export function onePromptRunner(model: Model, ledger: Ledger): Runner {
   return (notice, run) => {
-    const tape = recording(model);
+    const tape = recording(model, ledger);
     return timed(notice.request_id, run, tape, async () => {
       const reply = await paidCall(tape.model, ledger, onePromptRequest(agentView(notice), randomUUID()));
       return { findings: onePromptFindings(reply.answer), dropped: [], toolCalls: [] };
@@ -85,7 +87,7 @@ export function onePromptRunner(model: Model, ledger: Ledger): Runner {
 // one company per repeat, because a company can review a notice only once
 export function agentRunner(model: Model, ledger: Ledger, companies: string[]): Runner {
   return (notice, run) => {
-    const tape = recording(model);
+    const tape = recording(model, ledger);
     return timed(notice.request_id, run, tape, async () => {
       const companyId = companies[run - 1]!;
       const runId = await startRun(companyId, notice.request_id);
