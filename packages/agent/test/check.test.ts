@@ -69,3 +69,8 @@ describe("OpenAI request", () => {
     expect(openAiModel(client).maxInputTokens(request)).toBeGreaterThan(Buffer.byteLength(JSON.stringify(requestBody(request))));
   });
 });
+
+it("drops zero seconds from a time, and nothing else", () => {
+  const answer = parseAnswer(JSON.stringify({ dueAt: { at: "2030-03-03T14:00:00" }, meeting: { at: "2030-03-01T10:00:30" } }));
+  expect(answer).toMatchObject({ dueAt: { at: "2030-03-03T14:00" }, meeting: { at: "2030-03-01T10:00:30" } });
+});

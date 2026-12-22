@@ -1,6 +1,6 @@
 # Tuning, on the 60 tune notices only
 
-No held notice, held reply or held score was looked at. Each round's replies and summary are in `results/tune/<round>/`.
+No held notice, held reply or held score was looked at. Each round's replies and summary are in `results/tune/keywords-round<n>/` and `results/tune/model-round<n>/`.
 
 ## keywords (no model, free)
 

@@ -43,7 +43,16 @@ export function parseAnswer(answer: string | null): Record<string, unknown> {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     throw new BadReply("the reply is not an object");
   }
-  return storable(parsed as Record<string, unknown>);
+  return withoutSeconds(storable(parsed as Record<string, unknown>));
+}
+
+// "10:00:00" is the same time as "10:00", which is how times are kept
+function withoutSeconds(answer: Record<string, unknown>) {
+  for (const claim of Object.values(answer)) {
+    const dated = claim as { at?: unknown } | null;
+    if (typeof dated?.at === "string") dated.at = dated.at.replace(/(T\d\d:\d\d):00$/, "$1");
+  }
+  return answer;
 }
 
 // "2026-02-30" looks right and is not a day
