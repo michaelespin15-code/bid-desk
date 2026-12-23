@@ -47,6 +47,16 @@ async function rows(sql: string) {
 const jobs = (name: string) => rows(`select data from pgboss.job where name = '${name}'`);
 
 describe("POST /api/notices/:id/run", () => {
+  it("says a key is needed, and makes no run, when new readings are off", async () => {
+    const off = await buildApp(settings(), false, undefined, { newReadings: false });
+    const refused = await post(off, "/api/notices/run-4/run");
+    expect(refused.statusCode).toBe(503);
+    expect(refused.json().error).toBe("key_needed");
+    expect(await rows("select id from run")).toEqual([]);
+    expect((await post(off, "/api/notices/nothing/run")).statusCode).toBe(404);
+    await off.close();
+  });
+
   it("queues one run, and refuses a second while it is live", async () => {
     const first = await post(app, "/api/notices/run-1/run");
     expect(first.statusCode).toBe(202);

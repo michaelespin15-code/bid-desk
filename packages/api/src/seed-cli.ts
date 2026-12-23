@@ -5,6 +5,6 @@ import { seed } from "./seed.ts";
 
 const { auth, options } = createAuth(settingsFromEnv());
 const emails = await seed(auth, requiredEnv("SEED_PASSWORD"));
-console.log(`seeded; sign in as ${emails.join(" or ")} with SEED_PASSWORD from .env`);
+console.log(`seeded; sign in as ${emails.join(" or ")} with the SEED_PASSWORD you set`);
 await options.database.end();
 await closePool();

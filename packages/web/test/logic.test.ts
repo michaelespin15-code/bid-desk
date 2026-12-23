@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isQuoted, type Findings } from "../../shared/src/index.ts";
 import { changes, describeFinding, lateNote, standing } from "../src/checklist.ts";
+import { ApiError, problem } from "../src/api.ts";
 import { quoteRange } from "../src/quote.ts";
 import { formatAt, formatInstant } from "../src/time.ts";
 import fixtures from "../../api/fixtures/sample.json" with { type: "json" };
@@ -107,5 +108,11 @@ describe("history", () => {
     expect(changes(before, before, now)).toEqual([]);
     const requoted = { findings: { ...NONE, meeting: { ...meeting, quote: "other" } }, suggestion: "bid" as const };
     expect(changes(before, requoted, now)).toEqual(['Meeting: optional, no time given, now quoting "other"']);
+  });
+});
+
+describe("when the server has no key", () => {
+  it("says a new reading needs one, not that the server broke", () => {
+    expect(problem(new ApiError(503, { error: "key_needed" }))).toContain("needs an OpenAI key");
   });
 });

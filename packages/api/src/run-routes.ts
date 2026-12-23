@@ -17,12 +17,13 @@ async function enqueue(jobs: JobQueue, companyId: string, noticeId: string, runI
   }
 }
 
-export function runRoutes(app: FastifyInstance, guard: Guards, jobs: JobQueue) {
+export function runRoutes(app: FastifyInstance, guard: Guards, jobs: JobQueue, newReadings: boolean) {
   app.post<{ Params: { id: string } }>("/api/notices/:id/run",
     { schema: schemas.byNotice, preHandler: guard.member }, async (request, reply) => {
       const { companyId } = request.member;
       const noticeId = request.params.id;
       if (!(await noticeForAgent(noticeId))) throw new Refusal(404, "not_found");
+      if (!newReadings) throw new Refusal(503, "key_needed");
       const runId = await startRun(companyId, noticeId);
       if (!runId) {
         throw new Refusal(409, (await hasReview(companyId, noticeId)) ? "review_exists" : "run_live");

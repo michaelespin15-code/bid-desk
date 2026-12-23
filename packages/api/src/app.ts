@@ -3,14 +3,22 @@ import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import { createAuth, type AuthSettings } from "./auth.ts";
 import { authRoutes } from "./auth-routes.ts";
 import { companyRoutes } from "./company-routes.ts";
+import { builtPage } from "./page-routes.ts";
 import { reviewRoutes } from "./review-routes.ts";
 import { runRoutes, type JobQueue } from "./run-routes.ts";
 import { guards, Refusal } from "./session.ts";
 
 const READS = new Set(["GET", "HEAD", "OPTIONS"]);
 
+export interface AppOptions {
+  // the built page's folder, when this server is the one to serve it
+  pageDir?: string;
+  // false when no worker can read a notice, so asking is refused instead of queued for good
+  newReadings?: boolean;
+}
+
 export async function buildApp(
-  settings: AuthSettings, logger = false, queue?: JobQueue,
+  settings: AuthSettings, logger = false, queue?: JobQueue, { pageDir, newReadings = true }: AppOptions = {},
 ): Promise<FastifyInstance> {
   const app = Fastify({
     logger,
@@ -26,13 +34,20 @@ export async function buildApp(
     }
   });
   app.setErrorHandler(replyToError);
-  app.setNotFoundHandler((_request, reply) => reply.status(404).send({ error: "not_found" }));
+  const page = pageDir ? builtPage(pageDir) : null;
+  app.setNotFoundHandler((request, reply) => {
+    const path = request.url.split("?")[0]!;
+    if (page && (request.method === "GET" || request.method === "HEAD") && !/^\/api(\/|$)/.test(path)) {
+      return page(path, reply);
+    }
+    return reply.status(404).send({ error: "not_found" });
+  });
   authRoutes(app, auth, settings.origin);
   const guard = guards(auth);
   const jobs = queue ?? await ownQueue(app);
   companyRoutes(app, guard, settings.origin);
   reviewRoutes(app, guard, jobs);
-  runRoutes(app, guard, jobs);
+  runRoutes(app, guard, jobs, newReadings);
   return app;
 }
 

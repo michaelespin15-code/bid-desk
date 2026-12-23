@@ -51,6 +51,7 @@ const PROBLEMS: Record<string, string> = {
   not_found: "That page or link does not exist, or has been used already.",
   already_in_a_company: "You already belong to a company.",
   owner_only: "Only the company owner can do that.",
+  key_needed: "A new reading needs an OpenAI key and none is set on this server. Reviews already made still work.",
   queue_unavailable: "The reading service is not available. Try again in a few minutes.",
   run_live: "This notice is already being read.",
   review_exists: "This notice has already been read.",
