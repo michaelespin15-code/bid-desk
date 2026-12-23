@@ -56,6 +56,7 @@ const PROBLEMS: Record<string, string> = {
   review_exists: "This notice has already been read.",
   quote_not_in_notice: "A quoted sentence is not in the notice word for word.",
   server_error: "The server had a problem. Try again.",
+  not_signed_in: "You were signed out. Reload the page to sign in again.",
 };
 
 export function problem(error: unknown): string {

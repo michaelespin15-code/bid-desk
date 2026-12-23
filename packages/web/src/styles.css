@@ -27,7 +27,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 16px 64px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 16px; border-bottom: 2px solid var(--ink); }
 .top > a { font-weight: 700; color: var(--ink); text-decoration: none; }
 .top nav { display: flex; gap: 16px; }
-.top .who { margin-left: auto; color: var(--quiet); }
+.account { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 20px; align-items: center; color: var(--quiet); }
 [aria-current="page"] { font-weight: 700; color: var(--ink); }
 
 button, input, select, textarea { font: inherit; color: inherit; }

@@ -55,8 +55,10 @@ export function App() {
             <Link to="/company" aria-current={path === "/company" ? "page" : undefined}>Company</Link>
           </nav>
         )}
-        <span className="who">{user.name}{company && `, ${company.name}`}</span>
-        <button type="button" className="plain" onClick={() => void signOut()}>Sign out</button>
+        <div className="account">
+          <span>{user.name}{company && `, ${company.name}`}</span>
+          <button type="button" className="plain" onClick={() => void signOut()}>Sign out</button>
+        </div>
       </header>
       <main id="main" tabIndex={-1}>
         {invite ? <JoinCompany inviteId={invite} done={joined} />
