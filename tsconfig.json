@@ -12,5 +12,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/test", "eval/score", "eval/test", "test-support", "vitest.config.ts"]
+  "include": ["packages/*/src", "packages/*/test", "eval/score", "eval/test", "test-support", "vitest.config.ts"],
+  "exclude": ["packages/web"]
 }

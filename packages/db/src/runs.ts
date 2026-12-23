@@ -74,6 +74,19 @@ export async function failRun(companyId: string, runId: string, reason: string):
   });
 }
 
+// where a notice stands for one company: its newest run, whatever became of it
+export interface RunState { status: RunStatus; error: string | null }
+
+export async function latestRun(companyId: string, noticeId: string): Promise<RunState | null> {
+  return withCompany(companyId, async (tx) => {
+    const { rows } = await tx.query(
+      `select status, error from run where company_id = $1 and notice_id = $2
+       order by created_at desc limit 1`,
+      [companyId, noticeId]);
+    return rows[0] ?? null;
+  });
+}
+
 // added to what is there, so retries add up
 export async function recordUsage(companyId: string, runId: string, usage: Usage): Promise<void> {
   await withCompany(companyId, (tx) => tx.query(

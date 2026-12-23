@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import {
-  decide, getCompany, getHistory, getReview, listInbox, RESUME_QUEUE, runOfReview,
+  decide, getCompany, getHistory, getNotice, getReview, latestRun, listInbox, RESUME_QUEUE, runOfReview,
   type Decision, type InboxStatus,
 } from "@bid-desk/db";
 import { suggest, unquotedFields } from "@bid-desk/shared";
@@ -38,11 +38,20 @@ export function reviewRoutes(app: FastifyInstance, guard: Guards, jobs: JobQueue
     { schema: schemas.inbox, preHandler: guard.member }, async (request) =>
       listInbox(request.member.companyId, request.query.status, Number(request.query.page ?? 1)));
 
+  app.get<{ Params: { id: string } }>("/api/notices/:id",
+    { schema: schemas.byNotice, preHandler: guard.member }, async (request) => {
+      const { companyId } = request.member;
+      const found = await getNotice(companyId, request.params.id);
+      if (!found) throw NOT_FOUND;
+      return { ...found, run: await latestRun(companyId, request.params.id) };
+    });
+
   app.get<{ Params: { id: string } }>("/api/reviews/:id",
     { schema: schemas.byId, preHandler: guard.member }, async (request) => {
-      const found = await getReview(request.member.companyId, request.params.id);
+      const { companyId } = request.member;
+      const found = await getReview(companyId, request.params.id);
       if (!found) throw NOT_FOUND;
-      return found;
+      return { ...found, run: await latestRun(companyId, found.review.noticeId) };
     });
 
   app.post<{ Params: { id: string }; Body: DecisionBody }>("/api/reviews/:id/decision",

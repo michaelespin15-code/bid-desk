@@ -18,7 +18,9 @@
     "seed": "tsx packages/api/src/seed-cli.ts",
     "score": "tsx eval/score/cli.ts",
     "start": "tsx packages/api/src/main.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/web/tsconfig.json",
+    "web": "npm run dev -w @bid-desk/web",
+    "e2e": "playwright test -c packages/web/playwright.config.ts",
     "lint": "eslint .",
     "test": "vitest run"
   },

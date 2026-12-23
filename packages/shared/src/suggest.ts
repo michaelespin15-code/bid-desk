@@ -25,7 +25,7 @@ function needsAnswer({ dueAt, meeting, licenseOrExperience }: Findings) {
 const asksForBond = (quote: string) => /\bbond(s|ed|ing)?\b|\bbid security\b/i.test(quote);
 
 // "at" is New York wall time; a date with no time is not past until the day after
-function isPast(at: string, now: Date) {
+export function isPast(at: string, now: Date) {
   const local = NEW_YORK.format(now).replace(" ", "T");
   return at < local.slice(0, at.length);
 }

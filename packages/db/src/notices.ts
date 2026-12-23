@@ -39,13 +39,31 @@ export async function relatedNotices(pin: string, exceptId: string): Promise<Age
   return rows;
 }
 
+export async function getNotice(companyId: string, noticeId: string) {
+  return withCompany(companyId, async (tx) => {
+    const { rows } = await tx.query(
+      `select id, agency, title, category, method, pin, start_date::text as "startDate",
+              official_due_at as "officialDueAt", text,
+              (select id from review where company_id = $1 and notice_id = $2) as "reviewId"
+       from notice where id = $2`,
+      [companyId, noticeId]);
+    if (!rows[0]) return null;
+    const { reviewId, ...notice } = rows[0];
+    return { notice: notice as Notice, reviewId: reviewId as string | null };
+  });
+}
+
 export async function listInbox(companyId: string, status: InboxStatus | undefined, page: number) {
   return withCompany(companyId, async (tx) => {
     const { rows } = await tx.query(
       `select n.id as "noticeId", n.agency, n.title, n.start_date::text as "startDate",
               n.official_due_at as "officialDueAt", r.id as "reviewId", r.status, r.suggestion,
-              count(*) over()::int as total
+              last.run, count(*) over()::int as total
        from notice n left join review r on r.notice_id = n.id and r.company_id = $1
+       left join lateral (
+         select json_build_object('status', status, 'error', error) as run from run
+         where company_id = $1 and notice_id = n.id order by created_at desc limit 1
+       ) last on true
        where $2::text is null or coalesce(r.status, 'none') = $2
        order by n.start_date desc nulls last, n.id
        limit $3 offset $4`,
