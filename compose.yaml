@@ -1,0 +1,81 @@
+# For trying the app on your own machine. Every password here is made up and local only:
+# the database is not published and the page listens on 127.0.0.1.
+name: bid-desk
+
+x-app: &app
+  image: ${COMPOSE_PROJECT_NAME}-app
+  pull_policy: never
+
+x-logins:
+  app: &app-login postgres://bid_app:local-only-app@db:5432/bid_desk
+  auth: &auth-login postgres://bid_auth:local-only-auth@db:5432/bid_desk
+  agent: &agent-login postgres://bid_agent:local-only-agent@db:5432/bid_desk
+
+x-origin: &origin http://127.0.0.1:${BID_DESK_PORT:-3000}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: local-only-admin
+      POSTGRES_DB: bid_desk
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      # over TCP: the first-boot setup server only listens on the socket
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
+      interval: 2s
+      retries: 60
+
+  # runs once: makes the tables and logins, then the two made-up companies
+  setup:
+    <<: *app
+    build: .
+    pull_policy: build
+    command: [sh, -c, node packages/db/src/migrate-cli.ts && node packages/api/src/seed-cli.ts]
+    environment:
+      DATABASE_ADMIN_URL: postgres://postgres:local-only-admin@db:5432/bid_desk
+      DATABASE_URL: *app-login
+      DATABASE_AUTH_URL: *auth-login
+      DATABASE_AGENT_URL: *agent-login
+      BETTER_AUTH_SECRET: local-only-made-up-signing-secret-000000
+      SEED_PASSWORD: local-demo-password
+      APP_ORIGIN: *origin
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    environment:
+      DATABASE_URL: *app-login
+      DATABASE_AUTH_URL: *auth-login
+      BETTER_AUTH_SECRET: local-only-made-up-signing-secret-000000
+      APP_ORIGIN: *origin
+      HOST: 0.0.0.0
+      PORT: 3000
+      # empty without a key, and then asking for a new reading is refused
+      NEW_READINGS: ${OPENAI_API_KEY:+on}
+    ports:
+      - 127.0.0.1:${BID_DESK_PORT:-3000}:3000
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: [node, packages/agent/src/worker-cli.ts]
+    environment:
+      DATABASE_URL: *app-login
+      DATABASE_AGENT_URL: *agent-login
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      BID_DESK_LEDGER: /data/spend.jsonl
+    volumes:
+      - ledger:/data
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+volumes:
+  db:
+  ledger:

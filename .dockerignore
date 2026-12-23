@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!packages
+!eval/key/notices.json
+**/node_modules
+**/dist
+**/test
+packages/web/e2e

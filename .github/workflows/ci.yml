@@ -1,0 +1,59 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+
+# made-up passwords for the throwaway database each job starts; no model is called and no secret is used
+env:
+  DATABASE_ADMIN_URL: postgres://postgres:ci-only-admin@127.0.0.1:5432/bid_desk
+  DATABASE_URL: postgres://bid_app:ci-only-app@127.0.0.1:5432/bid_desk
+  DATABASE_AUTH_URL: postgres://bid_auth:ci-only-auth@127.0.0.1:5432/bid_desk
+  DATABASE_AGENT_URL: postgres://bid_agent:ci-only-agent@127.0.0.1:5432/bid_desk
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build -w @bid-desk/web
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci-only-admin, POSTGRES_DB: bid_desk }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+
+  # uses the Chrome that comes with the runner
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci-only-admin, POSTGRES_DB: bid_desk }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run e2e
