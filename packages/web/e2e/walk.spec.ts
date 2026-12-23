@@ -174,7 +174,13 @@ test("two people decide: the second is told who decided and keeps their edits", 
   // the quote is visible on a phone, and tapping it goes to the sentence and back
   await phone.getByRole("button", { name: /^Meeting: you must attend/ }).click();
   await expect(phone.locator("mark")).toBeInViewport();
-  await phone.getByRole("button", { name: "Back to the checklist" }).click();
+  const back = phone.getByRole("button", { name: "Back to the checklist" });
+  await expect(back).toBeInViewport();
+  // scrolling up without it leaves nothing on top of the checklist
+  await phone.evaluate(() => scrollTo(0, 0));
+  await expect(back).not.toBeInViewport({ timeout: 5000 });
+  await phone.locator("mark").scrollIntoViewIfNeeded();
+  await back.click();
   await expect(phone.locator("#checklist")).toBeFocused();
 
   await phone.getByRole("button", { name: "Save corrections" }).click();
